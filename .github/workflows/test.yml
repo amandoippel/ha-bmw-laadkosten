@@ -1,0 +1,24 @@
+name: Test
+on: [push, pull_request]
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install aiohttp reportlab pypdf pytest
+      - run: pytest -q
+  homeassistant:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install pytest-homeassistant-custom-component reportlab pypdf home-assistant-frontend aiohttp_cors
+      - run: pytest tests_ha -q -c /dev/null --rootdir . --asyncio-mode=auto
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master

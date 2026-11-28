@@ -1,0 +1,131 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "BMW CarData",
+        "description": "Vul de client-ID van je BMW CarData-client in. Volg eerst de [handleiding]({docs}).\n\n{detail}",
+        "data": {
+          "bmw_client_id": "Client-ID"
+        }
+      },
+      "bmw": {
+        "title": "BMW koppelen",
+        "description": "1. Open [deze BMW-link]({link}) en meld je aan.\n2. Wacht op de bevestiging.\n3. Klik daarna hier op Verzenden. De link is 5 minuten geldig.\n\n{detail}"
+      },
+      "lia": {
+        "title": "Liantis Lia",
+        "description": "Gebruikersnaam en wachtwoord van Lia (niet itsme). Ze worden bewaard in de configuratie van Home Assistant.\n\n{detail}",
+        "data": {
+          "lia_username": "Gebruikersnaam",
+          "lia_password": "Wachtwoord"
+        }
+      },
+      "vehicle": {
+        "title": "Wagen",
+        "data": {
+          "vin": "Chassisnummer (VIN)"
+        }
+      },
+      "settings": {
+        "title": "Instellingen",
+        "data": {
+          "license_plate": "Nummerplaat",
+          "employee_name": "Je naam (komt in de bestandsnaam en op de PDF)",
+          "vehicle_name": "Wagen (optioneel, bv. X1 xDrive25e)",
+          "home_address": "Thuisadres zoals BMW het doorgeeft",
+          "home_label": "Naam van de thuislocatie",
+          "tariff": "Tarief (EUR per kWh)",
+          "run_day": "Dag van de maand",
+          "run_time": "Tijdstip",
+          "description": "Omschrijving in Lia (nummerplaat en maand tussen accolades mogen)",
+          "expense_type": "Onkostentype in Lia",
+          "max_amount": "Maximumbedrag per maand (EUR); hoger wordt niet ingediend",
+          "notify_service": "Melding sturen via (optioneel)",
+          "auto_submit": "Automatisch indienen (uit = enkel PDF maken en melden)"
+        },
+        "data_description": {
+          "tariff": "BMW geeft het tarief niet door. Vul het in zoals je werkgever het voorschrijft en pas het aan als het wijzigt.",
+          "home_address": "Enkel laden op dit adres wordt aangerekend.",
+          "auto_submit": "Test eerst met dit uit."
+        }
+      },
+      "reauth": {
+        "title": "Opnieuw aanmelden",
+        "menu_options": {
+          "reauth_bmw": "BMW opnieuw koppelen",
+          "lia": "Lia-gegevens aanpassen"
+        }
+      }
+    },
+    "error": {
+      "failed": "Mislukt, zie de uitleg hierboven."
+    },
+    "abort": {
+      "already_configured": "Deze wagen is al ingesteld.",
+      "reauth_successful": "Opnieuw aangemeld.",
+      "bmw_unreachable": "BMW is niet bereikbaar, probeer later opnieuw."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Instellingen",
+        "data": {
+          "license_plate": "Nummerplaat",
+          "employee_name": "Je naam (komt in de bestandsnaam en op de PDF)",
+          "vehicle_name": "Wagen (optioneel, bv. X1 xDrive25e)",
+          "home_address": "Thuisadres zoals BMW het doorgeeft",
+          "home_label": "Naam van de thuislocatie",
+          "tariff": "Tarief (EUR per kWh)",
+          "run_day": "Dag van de maand",
+          "run_time": "Tijdstip",
+          "description": "Omschrijving in Lia (nummerplaat en maand tussen accolades mogen)",
+          "expense_type": "Onkostentype in Lia",
+          "max_amount": "Maximumbedrag per maand (EUR); hoger wordt niet ingediend",
+          "notify_service": "Melding sturen via (optioneel)",
+          "auto_submit": "Automatisch indienen (uit = enkel PDF maken en melden)"
+        },
+        "data_description": {
+          "tariff": "BMW geeft het tarief niet door. Vul het in zoals je werkgever het voorschrijft en pas het aan als het wijzigt.",
+          "home_address": "Enkel laden op dit adres wordt aangerekend.",
+          "auto_submit": "Test eerst met dit uit."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_result": {
+        "name": "Laatste verwerking"
+      }
+    },
+    "button": {
+      "preview": {
+        "name": "Voorbeeld vorige maand"
+      },
+      "process": {
+        "name": "Vorige maand verwerken"
+      }
+    }
+  },
+  "services": {
+    "run": {
+      "name": "Maand verwerken",
+      "description": "Maak de PDF van een maand en dien ze eventueel in.",
+      "fields": {
+        "month": {
+          "name": "Maand",
+          "description": "JJJJ-MM, leeg = vorige maand."
+        },
+        "submit": {
+          "name": "Indienen",
+          "description": "Uit = enkel voorbeeld."
+        },
+        "config_entry_id": {
+          "name": "Configuratie",
+          "description": "Enkel nodig bij meerdere wagens."
+        }
+      }
+    }
+  }
+}
