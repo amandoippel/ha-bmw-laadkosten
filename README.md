@@ -4,7 +4,7 @@ Home Assistant-integratie die elke maand je **thuisladen** uit BMW CarData haalt
 
 > **Lees dit eerst**
 > - Dit is **geen officieel product** van BMW of Liantis. Voor Lia wordt de web-API gebruikt die de website zelf gebruikt. Die kan zonder waarschuwing veranderen; kijk ook de gebruiksvoorwaarden na.
-> - De PDF is een eigen overzicht op basis van BMW-gegevens, **niet** de export uit de BMW-app. Spreek met je werkgever af dat dit aanvaard wordt.
+> - De PDF is een eigen overzicht op basis van BMW-gegevens, **niet** de export uit de BMW-app.
 > - Jij blijft verantwoordelijk voor wat er wordt ingediend. Begin met automatisch indienen **uit**.
 
 ## Wat het doet
