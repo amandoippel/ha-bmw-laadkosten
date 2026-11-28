@@ -30,7 +30,7 @@ from .runner import PREVIEW, Result, Settings, due_month, previous_month, run_mo
 
 _LOGGER = logging.getLogger(__name__)
 KEEPALIVE_SECONDS = 5 * 86400
-UPDATE_HINT = "Blijft dit gebeuren? Kijk in HACS of er een update van BMW laadkosten is."
+UPDATE_HINT = "Blijft dit gebeuren? Kijk bij Instellingen, Updates of er een nieuwe versie van BMW laadkosten is."
 
 
 def options(entry: ConfigEntry) -> dict:

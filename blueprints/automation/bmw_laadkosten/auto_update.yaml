@@ -1,7 +1,7 @@
 blueprint:
   name: BMW laadkosten automatisch bijwerken
   description: >-
-    Installeert een nieuwe versie van de integratie via HACS en herstart daarna Home Assistant.
+    Installeert een nieuwe versie van de integratie via de Marketplace (of HACS) en herstart daarna Home Assistant.
   domain: automation
   source_url: https://github.com/amandoippel/ha-bmw-laadkosten/blob/main/blueprints/automation/bmw_laadkosten/auto_update.yaml
   input:
@@ -11,7 +11,6 @@ blueprint:
         entity:
           filter:
             domain: update
-            integration: hacs
     at_time:
       name: Tijdstip (er volgt een herstart)
       default: "04:00:00"

@@ -18,7 +18,8 @@ Home Assistant-integratie die elke maand je **thuisladen** uit BMW CarData haalt
 
 ## Vereisten
 
-- Home Assistant 2025.8 of nieuwer, met [HACS](https://hacs.xyz).
+- Home Assistant 2025.8 of nieuwer. Vanaf 2026.11 zit de **Marketplace** ingebouwd; bij oudere versies heb je [HACS](https://hacs.xyz) nodig.
+- Een (gratis) **GitHub-account**: nodig om een repository via een link toe te voegen.
 - Een BMW waarvan jij **hoofdgebruiker** bent in MyBMW, en een EU-account.
 - Een Liantis-login met **gebruikersnaam en wachtwoord** (itsme/eID werkt niet automatisch), met de module Onkosten.
 
@@ -34,12 +35,19 @@ Home Assistant-integratie die elke maand je **thuisladen** uit BMW CarData haalt
 
 Klik **niet** op "Apparaat authenticeren": dat doet de integratie.
 
-### 2. Installeren via HACS
+### 2. De integratie installeren
 
-1. HACS → menu rechtsboven → **Aangepaste repositories**.
-2. Repository `https://github.com/amandoippel/ha-bmw-laadkosten`, type **Integratie**.
-3. Installeer **BMW laadkosten** en herstart Home Assistant.
-4. **Instellingen → Apparaten & diensten → Integratie toevoegen → BMW laadkosten**.
+**Home Assistant 2026.11 of nieuwer (Marketplace)** - je moet beheerder zijn:
+
+1. **Instellingen → Marketplace**.
+2. Rechtsboven **Add from link** (toevoegen via link).
+3. Vul in: `https://github.com/amandoippel/ha-bmw-laadkosten` → **Add**. Vraagt hij een type, kies **Integration**.
+4. Vraagt de Marketplace om GitHub te koppelen: volg de stappen (aanmelden met een code).
+5. Open **BMW laadkosten** en installeer.
+6. **Herstart** Home Assistant.
+7. **Instellingen → Apparaten & diensten → Integratie toevoegen → BMW laadkosten**.
+
+**Ouder (HACS):** HACS → menu rechtsboven → *Aangepaste repositories* → dezelfde link, type *Integratie* → installeren, herstarten, integratie toevoegen.
 
 ### 3. De wizard
 
@@ -82,7 +90,7 @@ data:
 
 ## Updates
 
-Verandert BMW of Liantis iets, dan verschijnt de aangepaste versie als **update in HACS** (en onder *Instellingen → Updates*). Installeren en Home Assistant herstarten volstaat; je instellingen blijven behouden.
+Verandert BMW of Liantis iets, dan verschijnt de aangepaste versie als update onder **Instellingen → Updates**. Installeren en Home Assistant herstarten volstaat; je instellingen blijven behouden.
 
 **Volledig automatisch** (aanbevolen als je er niet naar wil omkijken):
 
@@ -93,7 +101,7 @@ Verandert BMW of Liantis iets, dan verschijnt de aangepaste versie als **update 
 
 Let op: Home Assistant **herstart** dan vanzelf, en code van de beheerder van deze repository wordt zonder jouw nazicht uitgevoerd, met toegang tot je Home Assistant. Zet dit enkel aan als je die beheerder vertrouwt.
 
-HACS kijkt maar enkele keren per dag naar nieuwe versies.
+Nieuwe versies worden niet meteen gezien: de Marketplace controleert toegevoegde repositories ongeveer om de 48 uur.
 
 ### Een nieuwe versie uitbrengen (beheerder)
 
