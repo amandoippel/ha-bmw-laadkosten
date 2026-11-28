@@ -23,13 +23,14 @@ from homeassistant.util import dt as dt_util
 
 from . import const as c
 from .bmw import BmwClient
-from .errors import AuthError, LaadkostenError, SubmitUncertain
+from .errors import ApiError, AuthError, LaadkostenError, SubmitUncertain
 from .lia import LiaClient
 from .pdf import render
 from .runner import PREVIEW, Result, Settings, due_month, previous_month, run_month
 
 _LOGGER = logging.getLogger(__name__)
 KEEPALIVE_SECONDS = 5 * 86400
+UPDATE_HINT = "Blijft dit gebeuren? Kijk in HACS of er een update van BMW laadkosten is."
 
 
 def options(entry: ConfigEntry) -> dict:
@@ -156,6 +157,10 @@ class Manager:
                 result = Result("fout", key, "", str(err), "")
                 title = f"Laadkosten {key}: aanmelden mislukt"
                 self.entry.async_start_reauth(self.hass)
+            except ApiError as err:
+                # BMW of Liantis kan iets gewijzigd hebben: wijs op een mogelijke update.
+                result = Result("fout", key, "", f"Niets ingediend. {err}\n{UPDATE_HINT}", "")
+                title = f"Laadkosten {key}: mislukt"
             except LaadkostenError as err:
                 result = Result("fout", key, "", f"Niets ingediend. {err}", "")
                 title = f"Laadkosten {key}: mislukt"

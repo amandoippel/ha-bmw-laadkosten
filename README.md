@@ -80,6 +80,25 @@ data:
   submit: false   # true = echt indienen
 ```
 
+## Updates
+
+Verandert BMW of Liantis iets, dan verschijnt de aangepaste versie als **update in HACS** (en onder *Instellingen → Updates*). Installeren en Home Assistant herstarten volstaat; je instellingen blijven behouden.
+
+**Volledig automatisch** (aanbevolen als je er niet naar wil omkijken):
+
+[![Blueprint importeren](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Famandoippel%2Fha-bmw-laadkosten%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fbmw_laadkosten%2Fauto_update.yaml)
+
+1. Importeer de blueprint en maak er een automatisering van.
+2. Kies de update-entiteit van BMW laadkosten en een tijdstip, bv. 's nachts.
+
+Let op: Home Assistant **herstart** dan vanzelf, en code van de beheerder van deze repository wordt zonder jouw nazicht uitgevoerd, met toegang tot je Home Assistant. Zet dit enkel aan als je die beheerder vertrouwt.
+
+HACS kijkt maar enkele keren per dag naar nieuwe versies.
+
+### Een nieuwe versie uitbrengen (beheerder)
+
+Verhoog `version` in `custom_components/bmw_laadkosten/manifest.json` en push naar `main`. Slagen alle tests, dan maakt GitHub zelf de release.
+
 ## Wanneer er niets wordt ingediend
 
 - de maand is niet afgelopen, of BMW geeft niet alle gegevens;

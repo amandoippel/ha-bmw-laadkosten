@@ -22,3 +22,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: home-assistant/actions/hassfest@master
+  release:
+    # Nieuwe versie in manifest.json op main = nieuwe release; HACS biedt die aan als update.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [core, homeassistant, validate]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="v$(jq -r .version custom_components/bmw_laadkosten/manifest.json)"
+          if gh release view "$version" >/dev/null 2>&1; then
+            echo "$version bestaat al"
+          else
+            gh release create "$version" --target "$GITHUB_SHA" --title "$version" --generate-notes
+          fi
